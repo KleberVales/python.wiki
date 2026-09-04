@@ -103,6 +103,107 @@ print(statistics.stdev(data))    # 15.811388300841896
 
 # 2. Perform evaluations using the math module
 
+## Definition
+
+The `math` module is a built-in Python module that provides access to mathematical functions defined by the C standard library — things like trigonometry, logarithms, powers, roots, and rounding — that go beyond Python's basic arithmetic operators (`+`, `-`, `*`, `/`). It works only with `int` and `float` values (not complex numbers — use the `cmath` module for those).
+
+```python
+import math
+```
+
+---
+
+## Constants
+
+```python
+print(math.pi)    # 3.141592653589793
+print(math.e)      # 2.718281828459045
+print(math.inf)    # infinity
+print(math.nan)    # "not a number"
+```
+
+---
+
+## Power and Roots
+
+```python
+print(math.pow(2, 3))     # 8.0  (always returns a float)
+print(math.sqrt(16))       # 4.0
+print(math.cbrt(27))       # 3.0  (cube root, Python 3.11+)
+print(math.isqrt(17))      # 4   (integer square root, floor)
+```
+
+## Logarithms and Exponentials
+
+```python
+print(math.log(math.e))     # 1.0   (natural log, base e)
+print(math.log(8, 2))        # 3.0   (log base 2 of 8)
+print(math.log10(1000))      # 3.0
+print(math.log2(8))          # 3.0
+print(math.exp(1))           # 2.718281828459045  (e^1)
+```
+
+## Rounding and Number Handling
+
+```python
+print(math.ceil(4.2))    # 5   (round up)
+print(math.floor(4.8))   # 4   (round down)
+print(math.trunc(4.9))   # 4   (chop decimal, toward zero)
+print(math.fabs(-5.5))   # 5.5  (absolute value as float)
+```
+
+## Trigonometry
+
+```python
+print(math.sin(math.pi / 2))   # 1.0
+print(math.cos(0))              # 1.0
+print(math.tan(math.pi / 4))    # ~1.0
+print(math.degrees(math.pi))    # 180.0
+print(math.radians(180))        # 3.141592653589793
+```
+
+## Factorials and Combinatorics
+
+```python
+print(math.factorial(5))       # 120
+print(math.comb(5, 2))          # 10   (combinations: 5 choose 2)
+print(math.perm(5, 2))          # 20   (permutations)
+```
+
+## GCD and LCM
+
+```python
+print(math.gcd(12, 18))    # 6
+print(math.lcm(4, 6))       # 12
+```
+
+## Checking Special Values
+
+```python
+print(math.isnan(math.nan))    # True
+print(math.isinf(math.inf))    # True
+print(math.isfinite(10))        # True
+```
+
+---
+
+## Quick Practical Example
+
+```python
+import math
+
+def circle_area(radius):
+    return math.pi * math.pow(radius, 2)
+
+def hypotenuse(a, b):
+    return math.sqrt(a**2 + b**2)
+
+print(circle_area(5))       # 78.53981633974483
+print(hypotenuse(3, 4))     # 5.0
+```
+
+---
+
 # 3. Generate random values using the random module
 
 # 4. Discover host platform properties using the platform module
