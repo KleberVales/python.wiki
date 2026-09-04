@@ -20,7 +20,9 @@
 
 # 1. Import and use modules and packages
 
-**Definition:** A **module** in Python is simply a file containing Python code (variables, functions, classes) that can be reused in other programs. A **package** is a collection of related modules grouped together in a directory (which contains a special `__init__.py` file, though this is optional since Python 3.3). Importing lets you bring the code from a module or package into your current program so you can use it without rewriting it.
+## Definition
+
+A **module** in Python is simply a file containing Python code (variables, functions, classes) that can be reused in other programs. A **package** is a collection of related modules grouped together in a directory (which contains a special `__init__.py` file, though this is optional since Python 3.3). Importing lets you bring the code from a module or package into your current program so you can use it without rewriting it.
 
 Python organizes reusable code this way to promote modularity, avoid duplication, and keep large projects manageable.
 
