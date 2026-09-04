@@ -206,6 +206,105 @@ print(hypotenuse(3, 4))     # 5.0
 
 # 3. Generate random values using the random module
 
+## Definition
+
+The `random` module is a built-in Python module that generates pseudo-random numbers and performs random operations on sequences (like choosing, shuffling, or sampling). It's called *pseudo*-random because the numbers are generated using a deterministic algorithm (the Mersenne Twister) seeded by a starting value — given the same seed, it produces the same sequence every time. It's suitable for simulations, games, and testing, but **not** for security/cryptography purposes (use the `secrets` module for that).
+
+```python
+import random
+```
+
+---
+
+## Random Floats
+
+```python
+print(random.random())          # random float in [0.0, 1.0)
+print(random.uniform(1, 10))    # random float in [1, 10], inclusive
+```
+
+## Random Integers
+
+```python
+print(random.randint(1, 6))     # random int in [1, 6], inclusive both ends
+print(random.randrange(0, 10))  # random int in [0, 10), exclusive end
+print(random.randrange(0, 10, 2))  # random EVEN int in [0, 10) → step of 2
+```
+
+## Choosing From a Sequence
+
+```python
+colors = ["red", "green", "blue", "yellow"]
+
+print(random.choice(colors))        # single random element, e.g. "blue"
+print(random.choices(colors, k=3))  # 3 elements, WITH replacement (duplicates possible)
+print(random.sample(colors, k=2))   # 2 elements, WITHOUT replacement (unique)
+```
+
+**Difference between `choices` and `sample`:**
+| Function | Replacement | Duplicates possible? |
+|---|---|---|
+| `random.choices()` | Yes | Yes |
+| `random.sample()` | No | No |
+
+## Weighted Choices
+
+```python
+outcomes = ["win", "lose", "draw"]
+weights = [10, 80, 10]   # "lose" is far more likely
+
+print(random.choices(outcomes, weights=weights, k=5))
+# e.g. ['lose', 'lose', 'win', 'lose', 'draw']
+```
+
+## Shuffling a List (in place)
+
+```python
+deck = [1, 2, 3, 4, 5]
+random.shuffle(deck)
+print(deck)   # e.g. [3, 1, 5, 2, 4]
+```
+Note: `shuffle()` modifies the list directly and returns `None`.
+
+## Seeding (for reproducibility)
+
+```python
+random.seed(42)
+print(random.randint(1, 100))   # always the same value when seed=42
+
+random.seed(42)
+print(random.randint(1, 100))   # same result again — reproducible
+```
+Useful for testing/debugging when you need consistent, repeatable "random" results.
+
+---
+
+## Quick Practical Example
+
+```python
+import random
+
+def roll_dice():
+    return random.randint(1, 6)
+
+def draw_card():
+    suits = ["Hearts", "Diamonds", "Clubs", "Spades"]
+    ranks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
+    return f"{random.choice(ranks)} of {random.choice(suits)}"
+
+print(roll_dice())     # e.g. 4
+print(draw_card())     # e.g. "Q of Hearts"
+
+# Simulate shuffling and dealing a deck
+deck = [f"{r} of {s}" for s in ["Hearts", "Diamonds", "Clubs", "Spades"]
+                        for r in ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]]
+random.shuffle(deck)
+hand = deck[:5]
+print(hand)
+```
+
+---
+
 # 4. Discover host platform properties using the platform module
 
 # 5. Create and use user-defined modules and packages
