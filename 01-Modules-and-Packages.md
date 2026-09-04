@@ -404,3 +404,196 @@ print(get_config_path())
 ---
 
 # 5. Create and use user-defined modules and packages
+
+## Definition:
+
+A **user-defined module** is simply a `.py` file you create yourself containing functions, classes, or variables, which you can then import into other Python files. A **user-defined package** is a directory containing multiple related modules, organized together and marked as a package with an `__init__.py` file (optional but conventional since Python 3.3, which supports "namespace packages" without it). This lets you break large programs into reusable, organized, maintainable pieces instead of one giant file.
+
+---
+
+## Creating a Simple Module
+
+**File: `mymath.py`**
+```python
+# mymath.py
+
+PI = 3.14159
+
+def add(a, b):
+    return a + b
+
+def square(x):
+    return x * x
+```
+
+**File: `main.py`** (in the same directory)
+```python
+import mymath
+
+print(mymath.PI)          # 3.14159
+print(mymath.add(2, 3))   # 5
+print(mymath.square(4))   # 16
+```
+
+You can also use the other import styles covered in 1.1:
+```python
+from mymath import add, PI
+from mymath import square as sq
+
+print(add(1, 1))   # 2
+print(sq(5))         # 25
+```
+
+---
+
+## The `if __name__ == "__main__"` Guard
+
+Every module has a built-in `__name__` variable. When a file is run directly, `__name__` equals `"__main__"`. When it's imported, `__name__` equals the module's filename instead. This lets you add test code that only runs when the file is executed directly — not when imported.
+
+```python
+# mymath.py
+
+def add(a, b):
+    return a + b
+
+if __name__ == "__main__":
+    # Only runs if you execute: python mymath.py
+    print("Testing mymath module...")
+    print(add(2, 2))
+```
+```python
+# main.py
+import mymath   # the test print does NOT run here
+print(mymath.add(3, 3))
+```
+
+---
+
+## Creating a Package
+
+A package is a folder with an `__init__.py` file inside it.
+
+```
+myproject/
+│
+├── main.py
+└── shapes/               ← this is the package
+    ├── __init__.py
+    ├── circle.py
+    └── square.py
+```
+
+**File: `shapes/circle.py`**
+```python
+import math
+
+def area(radius):
+    return math.pi * radius ** 2
+```
+
+**File: `shapes/square.py`**
+```python
+def area(side):
+    return side ** 2
+```
+
+**File: `shapes/__init__.py`**
+```python
+# Can be left empty, or used to control what's exposed
+from .circle import area as circle_area
+from .square import area as square_area
+```
+
+**File: `main.py`**
+```python
+# Option 1: import specific modules from the package
+from shapes import circle, square
+print(circle.area(5))    # 78.53981633974483
+print(square.area(4))    # 16
+
+# Option 2: using what __init__.py exposed
+from shapes import circle_area, square_area
+print(circle_area(5))
+print(square_area(4))
+```
+
+---
+
+## Controlling Import with `__all__`
+
+You can restrict what `from module import *` exposes:
+
+```python
+# mymath.py
+__all__ = ["add", "square"]   # only these are exported with *
+
+PI = 3.14159   # NOT exported by *
+
+def add(a, b):
+    return a + b
+
+def square(x):
+    return x * x
+```
+```python
+from mymath import *
+print(add(1, 2))   # works
+print(PI)           # NameError — not in __all__
+```
+
+---
+
+## Finding Where Python Looks for Modules
+
+```python
+import sys
+print(sys.path)   # list of directories Python searches for modules
+```
+If your module isn't in one of these directories, you'll get a `ModuleNotFoundError` — you can fix this by adding the path manually:
+```python
+import sys
+sys.path.append("/path/to/my/modules")
+```
+
+---
+
+## Quick Practical Example: Full Mini Package
+```
+calculator/
+├── main.py
+└── ops/
+    ├── __init__.py
+    ├── basic.py
+    └── advanced.py
+```
+
+**`ops/basic.py`**
+```python
+def add(a, b): return a + b
+def subtract(a, b): return a - b
+```
+
+**`ops/advanced.py`**
+```python
+import math
+def power(a, b): return math.pow(a, b)
+def sqrt(a): return math.sqrt(a)
+```
+
+**`ops/__init__.py`**
+```python
+from .basic import add, subtract
+from .advanced import power, sqrt
+```
+
+**`main.py`**
+```python
+from ops import add, power
+
+print(add(2, 3))       # 5
+print(power(2, 10))    # 1024.0
+```
+
+---
+
+
