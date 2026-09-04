@@ -307,4 +307,100 @@ print(hand)
 
 # 4. Discover host platform properties using the platform module
 
+## Definition
+
+The `platform` module is a built-in Python module that lets a program inspect the underlying system it's running on — the operating system, hardware architecture, Python implementation/version, and hostname. It's useful for writing cross-platform code that needs to behave differently depending on the environment (e.g., Windows vs. Linux vs. macOS), or for diagnostic/logging purposes.
+
+```python
+import platform
+```
+
+---
+
+## Operating System Info
+```python
+print(platform.system())    # 'Windows', 'Linux', 'Darwin' (macOS)
+print(platform.release())   # OS release, e.g. '10' (Windows) or '5.15.0' (Linux)
+print(platform.version())   # detailed OS version string
+print(platform.platform())  # full descriptive string, e.g.
+                              # 'Windows-10-10.0.19045-SP0'
+```
+
+## Machine and Architecture
+```python
+print(platform.machine())     # 'AMD64', 'x86_64', 'arm64'
+print(platform.processor())   # processor name, e.g. 'Intel64 Family 6...'
+print(platform.architecture())  # ('64bit', 'WindowsPE') — tuple: (bits, linkage)
+```
+
+## Network / Node Info
+```python
+print(platform.node())    # computer's network hostname, e.g. 'DESKTOP-AB12CD'
+```
+
+## Python Implementation Info
+```python
+print(platform.python_version())        # '3.12.1'
+print(platform.python_version_tuple())   # ('3', '12', '1')
+print(platform.python_implementation())  # 'CPython', 'PyPy', 'Jython'
+print(platform.python_compiler())        # compiler used to build Python
+print(platform.python_build())           # (build number, build date)
+```
+
+## Uname — All-in-One Summary
+```python
+info = platform.uname()
+print(info)
+# uname_result(system='Linux', node='myhost', release='5.15.0',
+#               version='#1 SMP ...', machine='x86_64', processor='x86_64')
+
+print(info.system)    # access individual fields
+print(info.machine)
+```
+
+---
+
+## Quick Practical Example
+```python
+import platform
+
+def system_report():
+    print(f"OS:              {platform.system()} {platform.release()}")
+    print(f"Full platform:   {platform.platform()}")
+    print(f"Architecture:    {platform.machine()}")
+    print(f"Hostname:        {platform.node()}")
+    print(f"Python version:  {platform.python_version()}")
+    print(f"Implementation:  {platform.python_implementation()}")
+
+system_report()
+```
+
+**Example output (on Linux):**
+```
+OS:              Linux 5.15.0
+Full platform:   Linux-5.15.0-x86_64-with-glibc2.35
+Architecture:    x86_64
+Hostname:        myhost
+Python version:  3.12.1
+Implementation:  CPython
+```
+
+## Practical Use Case: Cross-Platform Behavior
+```python
+import platform
+
+def get_config_path():
+    system = platform.system()
+    if system == "Windows":
+        return "C:\\Users\\config.ini"
+    elif system == "Darwin":
+        return "/Users/config.ini"
+    else:  # Linux and others
+        return "/home/config.ini"
+
+print(get_config_path())
+```
+
+---
+
 # 5. Create and use user-defined modules and packages
