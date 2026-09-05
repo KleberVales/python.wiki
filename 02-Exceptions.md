@@ -1,5 +1,16 @@
 # 1. Handle errors using Python-defined exceptions
 
+## Definition
+## Basic `try` / `except`
+## Common Built-in Exceptions
+## Catching Multiple Exceptions
+## Accessing Exception Details
+## Catching Any Exception (use sparingly)
+## `else` Clause — Runs if No Exception Occurred
+## `finally` Clause — Always Runs (cleanup)
+## Full Structure Together
+## Raising Exceptions Manually
+
 # 2. Extend the Python exceptions hierarchy with self-defined
 
 ---
