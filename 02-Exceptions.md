@@ -174,38 +174,6 @@ except ValueError as e:
     print(f"Caught error: {e}")
 ```
 
-## Re-raising an Exception
-```python
-try:
-    result = 10 / 0
-except ZeroDivisionError:
-    print("Logging error before re-raising...")
-    raise   # re-raises the same exception, preserving the traceback
-```
-
----
-
-## Quick Practical Example
-```python
-def safe_divide(a, b):
-    try:
-        result = a / b
-    except ZeroDivisionError:
-        print("Error: division by zero.")
-        return None
-    except TypeError:
-        print("Error: both inputs must be numbers.")
-        return None
-    else:
-        return result
-    finally:
-        print(f"Attempted to divide {a} by {b}")
-
-print(safe_divide(10, 2))    # 5.0
-print(safe_divide(10, 0))    # None (handled)
-print(safe_divide(10, "a"))  # None (handled)
-```
-
 ---
 
 # 2. Extend the Python exceptions hierarchy with self-defined
