@@ -250,3 +250,55 @@ Palindrome?:      True
 
 # 3. Employ built-in string methods
 
+## 3.1 Definition
+Built-in string methods are **predefined functions attached to Python’s `str` class** that allow developers to manipulate and analyze text efficiently. These methods simplify common tasks such as changing case, trimming whitespace, searching substrings, and formatting output.
+
+## 3.2 Commonly Used String Methods
+
+- **Changing case**  
+  ```python
+  text = "Copilot"
+  print(text.upper())   # Output: COPILOT
+  print(text.lower())   # Output: copilot
+  print(text.title())   # Output: Copilot
+  ```
+
+- **Trimming whitespace**  
+  ```python
+  text = "   hello   "
+  print(text.strip())   # Output: hello
+  print(text.lstrip())  # Output: "hello   "
+  print(text.rstrip())  # Output: "   hello"
+  ```
+
+- **Searching and finding**  
+  ```python
+  text = "Python programming"
+  print(text.find("gram"))   # Output: 10
+  print(text.startswith("Py"))  # Output: True
+  print(text.endswith("ing"))   # Output: True
+  ```
+
+- **Replacing substrings**  
+  ```python
+  text = "I love Java"
+  print(text.replace("Java", "Python"))  # Output: I love Python
+  ```
+
+- **Splitting and joining**  
+  ```python
+  text = "apple,banana,cherry"
+  fruits = text.split(",")
+  print(fruits)  # Output: ['apple', 'banana', 'cherry']
+
+  joined = "-".join(fruits)
+  print(joined)  # Output: apple-banana-cherry
+  ```
+
+- **Checking content type**  
+  ```python
+  text = "12345"
+  print(text.isdigit())   # Output: True
+  print(text.isalpha())   # Output: False
+  print("Hello".isalpha()) # Output: True
+  ```
