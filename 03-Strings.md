@@ -38,15 +38,15 @@ print(ord('😊'))  # Output: 128522
 
 # 2. Operate on strings
 
-## 3.2 Operate on Strings
+## 2.1 Definition 
 
-**Definition:** A **string** in Python is an immutable sequence of characters. "Operating" on strings means performing actions like indexing, slicing, concatenating, repeating, comparing, and iterating over them — using Python's built-in operators and syntax rather than named methods (methods are covered separately in 3.3). Because strings are **immutable**, none of these operations change the original string — they all produce a new string.
+A **string** in Python is an immutable sequence of characters. "Operating" on strings means performing actions like indexing, slicing, concatenating, repeating, comparing, and iterating over them — using Python's built-in operators and syntax rather than named methods (methods are covered separately in 3.3). Because strings are **immutable**, none of these operations change the original string — they all produce a new string.
 
 ```python
 text = "Python"
 ```
 
-### Creating Strings
+## 2.2 Creating Strings
 
 ```python
 s1 = 'single quotes'
@@ -57,7 +57,7 @@ s4 = "It's a \"quoted\" word"     # escape characters
 s5 = r"C:\new\path"                # raw string — ignores escape sequences
 ```
 
-### Indexing
+## 2.3 Indexing
 
 Each character has a position (index), starting at `0`. Negative indices count from the end.
 
@@ -74,7 +74,7 @@ Accessing an out-of-range index raises an error:
 print(word[10])    # IndexError: string index out of range
 ```
 
-### Slicing
+## 2.4 Slicing
 
 `string[start:stop:step]` extracts a substring. `start` is inclusive, `stop` is exclusive.
 
@@ -90,7 +90,7 @@ print(word[::2])      # 'Pto'    (every 2nd character)
 print(word[::-1])     # 'nohtyP' (reversed string)
 ```
 
-### Concatenation and Repetition
+## 2.5 Concatenation and Repetition
 
 ```python
 first = "Py"
@@ -111,7 +111,7 @@ print("Age: " + age)         # TypeError
 print("Age: " + str(age))    # 'Age: 25'  — must convert first
 ```
 
-### Membership Testing
+## 2.6 Membership Testing
 
 ```python
 text = "Python programming"
@@ -121,7 +121,7 @@ print("Java" in text)        # False
 print("Java" not in text)    # True
 ```
 
-### Iterating Over a String
+## 2.7 Iterating Over a String
 
 ```python
 for char in "abc":
@@ -137,7 +137,7 @@ for index, char in enumerate("abc"):
 # 2 c
 ```
 
-### Comparison Operators
+## 2.8 Comparison Operators
 
 Strings compare **lexicographically** based on Unicode code points (character by character).
 
@@ -149,28 +149,31 @@ print("Apple" < "apple")       # True   ('A' is 65, 'a' is 97)
 print("app" < "apple")         # True   (shorter prefix is "less than")
 ```
 
-### Length
+## 2.9 Length
 
 ```python
 text = "Python"
 print(len(text))    # 6
 ```
 
-### Strings Are Immutable
+## 2.10 Strings Are Immutable
 
 You cannot change a character in place — this raises an error:
+
 ```python
 word = "Python"
 word[0] = "J"     # TypeError: 'str' object does not support item assignment
 ```
+
 Instead, you create a **new** string:
+
 ```python
 word = "Python"
 word = "J" + word[1:]
 print(word)    # 'Jython'
 ```
 
-### Unpacking a String
+## 2.11 Unpacking a String
 
 Since strings are iterable sequences, they can be unpacked like other sequences:
 
@@ -184,7 +187,7 @@ print(middle)        # ['y', 't', 'h', 'o']
 print(last)          # 'n'
 ```
 
-### Quick Practical Example
+## 2.12 Quick Practical Example
 
 ```python
 def analyze_string(s):
@@ -225,6 +228,7 @@ Palindrome?:      True
 # 3. Employ built-in string methods
 
 ## 3.1 Definition
+
 Built-in string methods are **predefined functions attached to Python’s `str` class** that allow developers to manipulate and analyze text efficiently. These methods simplify common tasks such as changing case, trimming whitespace, searching substrings, and formatting output.
 
 ## 3.2 Commonly Used String Methods
