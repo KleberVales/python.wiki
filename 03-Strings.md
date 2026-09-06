@@ -1,8 +1,28 @@
 # 1. Understand machine representation of characters
 
+## 1.1 Definition
+## 1.2 Character Encoding Basics
+## 1.3 How Characters Are Stored
+
 # 2. Operate on strings
 
+## 2.1 Definition 
+## 2.2 Creating Strings
+## 2.3 Indexing
+## 2.4 Slicing
+## 2.5 Concatenation and Repetition
+## 2.6 Membership Testing
+## 2.7 Iterating Over a String
+## 2.8 Comparison Operators
+## 2.9 Length
+## 2.10 Strings Are Immutable
+## 2.11 Unpacking a String
+## 2.12 Quick Practical Example
+
 # 3. Employ built-in string methods
+
+## 3.1 Definition
+## 3.2 Commonly Used String Methods
 
 ---
 
