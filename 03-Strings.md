@@ -15,16 +15,12 @@
 ## 1.1 Definition
 At the lowest level, computers don’t understand letters or symbols directly — they only process **binary data (0s and 1s)**. To represent characters like `A`, `b`, or `@`, we use **character encoding schemes** that map each symbol to a unique numeric value. This numeric value is then stored in memory as a sequence of bits.
 
----
-
 ## 1.2 Character Encoding Basics
 - **ASCII**: One of the earliest encodings, using 7 bits to represent 128 characters (letters, digits, punctuation, control codes).
   - Example: `A` → 65 in decimal → `01000001` in binary.
 - **Unicode**: A universal standard that can represent characters from virtually all writing systems.
   - Implemented through formats like **UTF-8**, **UTF-16**, and **UTF-32**.
   - Example: `😊` (smiling face emoji) → Unicode code point U+1F60A.
-
----
 
 ## 1.3 How Characters Are Stored
 - Each character is mapped to a **code point** (numeric identifier).
@@ -50,8 +46,6 @@ print(ord('😊'))  # Output: 128522
 text = "Python"
 ```
 
----
-
 ### Creating Strings
 
 ```python
@@ -62,8 +56,6 @@ s3 = '''triple quotes -
 s4 = "It's a \"quoted\" word"     # escape characters
 s5 = r"C:\new\path"                # raw string — ignores escape sequences
 ```
-
----
 
 ### Indexing
 
@@ -82,8 +74,6 @@ Accessing an out-of-range index raises an error:
 print(word[10])    # IndexError: string index out of range
 ```
 
----
-
 ### Slicing
 
 `string[start:stop:step]` extracts a substring. `start` is inclusive, `stop` is exclusive.
@@ -99,8 +89,6 @@ print(word[-4:])      # 'thon'   (last 4 characters)
 print(word[::2])      # 'Pto'    (every 2nd character)
 print(word[::-1])     # 'nohtyP' (reversed string)
 ```
-
----
 
 ### Concatenation and Repetition
 
@@ -123,8 +111,6 @@ print("Age: " + age)         # TypeError
 print("Age: " + str(age))    # 'Age: 25'  — must convert first
 ```
 
----
-
 ### Membership Testing
 
 ```python
@@ -134,8 +120,6 @@ print("Py" in text)          # True
 print("Java" in text)        # False
 print("Java" not in text)    # True
 ```
-
----
 
 ### Iterating Over a String
 
@@ -153,8 +137,6 @@ for index, char in enumerate("abc"):
 # 2 c
 ```
 
----
-
 ### Comparison Operators
 
 Strings compare **lexicographically** based on Unicode code points (character by character).
@@ -167,16 +149,12 @@ print("Apple" < "apple")       # True   ('A' is 65, 'a' is 97)
 print("app" < "apple")         # True   (shorter prefix is "less than")
 ```
 
----
-
 ### Length
 
 ```python
 text = "Python"
 print(len(text))    # 6
 ```
-
----
 
 ### Strings Are Immutable
 
@@ -192,8 +170,6 @@ word = "J" + word[1:]
 print(word)    # 'Jython'
 ```
 
----
-
 ### Unpacking a String
 
 Since strings are iterable sequences, they can be unpacked like other sequences:
@@ -207,8 +183,6 @@ print(first)        # 'P'
 print(middle)        # ['y', 't', 'h', 'o']
 print(last)          # 'n'
 ```
-
----
 
 ### Quick Practical Example
 
